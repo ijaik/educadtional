@@ -1,0 +1,2420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduCADtional Materials — Social &amp; Emotional Development</title>
+    <link rel="icon" type="image/png" href="./assets/images/logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
+    <header class="site-header no-print">
+      <div class="header-inner">
+        <button type="button" data-go-screen="0" class="brand-btn">
+          <span class="brand-icon">
+            <img
+              src="./assets/images/logo.png"
+              alt="University Seal Logo"
+              class="brand-logo"
+            />
+          </span>
+          <span class="brand-text-wrap">
+            <span class="brand-title"
+              >Edu<span class="brand-cad">CAD</span>tional Materials</span
+            >
+            <span class="brand-subtitle">Interactive Learning Booklet</span>
+          </span>
+        </button>
+        <div class="progress-steps" aria-label="Booklet progress">
+          <button
+            type="button"
+            data-go-screen="0"
+            class="step-pill is-current"
+            aria-label="Cover Page"
+          ></button>
+          <button
+            type="button"
+            data-go-screen="1"
+            class="step-pill"
+            aria-label="Page 1: Introduction"
+          ></button>
+          <button
+            type="button"
+            data-go-screen="2"
+            class="step-pill"
+            aria-label="Page 2: Learning Objectives"
+          ></button>
+          <button
+            type="button"
+            data-go-screen="3"
+            class="step-pill"
+            aria-label="Page 3: Core Topics A, B, C"
+          ></button>
+          <button
+            type="button"
+            data-go-screen="4"
+            class="step-pill"
+            aria-label="Page 4: Knowledge Quiz"
+          ></button>
+          <button
+            type="button"
+            data-go-screen="5"
+            class="step-pill"
+            aria-label="Page 5: Activity and Reflection"
+          ></button>
+          <span id="header-page-label" class="header-page-label">Cover</span>
+        </div>
+        <div class="header-controls">
+          <button
+            type="button"
+            id="btn-sound-toggle"
+            aria-pressed="true"
+            aria-label="Toggle quiz sound effects"
+            class="btn-sound"
+          >
+            <svg
+              id="icon-sound-on"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg
+              id="icon-sound-off"
+              class="hidden"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span id="sound-label" class="sound-label">Sound On</span>
+          </button>
+          <button
+            type="button"
+            id="btn-open-drawer"
+            aria-expanded="false"
+            aria-controls="booklet-drawer"
+            class="btn-map"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <span class="label-mobile">Map</span>
+            <span class="label-desktop">Booklet Map</span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-progress-track">
+        <div
+          id="mobile-progress-bar"
+          class="mobile-progress-fill"
+          style="width: 16%"
+        ></div>
+      </div>
+    </header>
+    <div id="drawer-backdrop" class="drawer-backdrop hidden no-print"></div>
+    <aside
+      id="booklet-drawer"
+      aria-label="Booklet table of contents"
+      class="booklet-drawer hidden no-print"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title">Booklet Map</h2>
+          <p class="drawer-sub">Jump directly to any page</p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-drawer"
+          aria-label="Close booklet map"
+          class="btn-icon-close"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Section shortcuts">
+        <button type="button" data-go-screen="0" class="drawer-link">
+          Cover — EduCADtional Materials
+        </button>
+        <button type="button" data-go-screen="1" class="drawer-link">
+          Page 1 — Understanding Development
+        </button>
+        <button type="button" data-go-screen="2" class="drawer-link">
+          Page 2 — Learning Objectives
+        </button>
+        <div class="drawer-topic-group">
+          <button
+            type="button"
+            data-go-screen="3"
+            class="drawer-link drawer-topic-main"
+          >
+            Page 3 — Core Topics (A, B, C)
+          </button>
+          <button
+            type="button"
+            data-jump-topic="A"
+            class="drawer-sublink drawer-sublink--teal"
+          >
+            • Box A: Socio-Emotional Development
+          </button>
+          <button
+            type="button"
+            data-jump-topic="B"
+            class="drawer-sublink drawer-sublink--indigo"
+          >
+            • Box B: Self &amp; Social Understanding
+          </button>
+          <button
+            type="button"
+            data-jump-topic="C"
+            class="drawer-sublink drawer-sublink--amber"
+          >
+            • Box C: Motivation &amp; Self-Regulation
+          </button>
+        </div>
+        <button type="button" data-go-screen="4" class="drawer-link">
+          Page 4 — Let's Test Your Knowledge!
+        </button>
+        <button type="button" data-go-screen="5" class="drawer-link">
+          Page 5 — Activity, Reflection &amp; References
+        </button>
+      </nav>
+      <div class="drawer-footer">
+        <button
+          type="button"
+          id="btn-drawer-print"
+          class="clay-button btn-accent btn-full"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path
+              d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+            />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Print / Save Worksheet</span>
+        </button>
+      </div>
+    </aside>
+    <main id="main-content" class="booklet-main">
+      <section
+        id="screen-cover"
+        class="booklet-screen panel-reveal"
+        aria-labelledby="cover-title"
+      >
+        <div class="clay-card clay-card--cover">
+          <div class="cover-orb cover-orb--tr" aria-hidden="true"></div>
+          <div class="cover-orb cover-orb--bl" aria-hidden="true"></div>
+          <div class="cover-inner">
+            <img
+              src="./assets/images/logo.png"
+              alt="Batangas State University Seal"
+              class="cover-logo"
+            />
+            <div class="eyebrow-pill">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ea580c"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"
+                />
+              </svg>
+              <span>Child &amp; Adolescent Development Module</span>
+            </div>
+            <h1 id="cover-title" class="cover-title">
+              Edu<span class="brand-cad">CAD</span>tional Materials
+            </h1>
+            <p class="cover-subtitle">
+              An Interactive Learning Booklet on Social and Emotional
+              Development
+            </p>
+            <div class="chip-row">
+              <span class="chip">3 Core Learning Topics</span>
+              <span class="chip chip--indigo">7 Key Theorists</span>
+              <span class="chip chip--amber"
+                >Games, Quizzes &amp; Reflection</span
+              >
+              <span class="chip chip--slate">~10 min interactive study</span>
+            </div>
+            <div class="cover-cta-wrap">
+              <button
+                type="button"
+                data-go-screen="1"
+                class="clay-button btn-accent"
+              >
+                <span>WELCOME TO GROWING UP!</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="screen-intro"
+        class="booklet-screen panel-reveal"
+        hidden
+        aria-labelledby="intro-title"
+      >
+        <div class="clay-card stack-lg">
+          <div><span class="page-badge">Page 1 • Introduction</span></div>
+          <div class="stack-sm">
+            <h2 id="intro-title" class="section-title">
+              Understanding Social &amp; Emotional Development
+            </h2>
+            <p class="section-lead">
+              Think about these big questions before we dive into the theories:
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="hook-card">
+              <span class="hook-badge">?</span>
+              <p class="hook-text">
+                How do children develop their personalities?
+              </p>
+            </div>
+            <div class="hook-card hook-card--indigo">
+              <span class="hook-badge hook-badge--indigo">?</span>
+              <p class="hook-text">
+                Why do they behave differently as they grow?
+              </p>
+            </div>
+            <div class="hook-card hook-card--amber">
+              <span class="hook-badge hook-badge--amber">?</span>
+              <p class="hook-text">
+                What motivates them to learn, interact, and build relationships?
+              </p>
+            </div>
+          </div>
+          <div class="intro-summary">
+            <p>
+              This learning module explores the social and emotional development
+              of children and adolescents. It also introduces psychological
+              theories that explain the development of self, social
+              understanding, motivation, and self-regulation.
+            </p>
+            <p class="intro-cta-line">
+              Let's explore how children grow, learn, and understand themselves
+              and others!
+            </p>
+          </div>
+          <div class="flex-between">
+            <button type="button" data-go-screen="0" class="btn-secondary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back to Cover</span>
+            </button>
+            <button
+              type="button"
+              data-go-screen="2"
+              class="clay-button btn-primary"
+            >
+              <span>Start Learning</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        id="screen-objectives"
+        class="booklet-screen panel-reveal"
+        hidden
+        aria-labelledby="objectives-title"
+      >
+        <div class="clay-card stack-lg">
+          <div>
+            <span class="page-badge">Page 2 • Learning Objectives</span>
+          </div>
+          <div class="stack-sm">
+            <h2 id="objectives-title" class="section-title">
+              Learning Objectives
+            </h2>
+            <p class="section-lead">
+              At the end of the lesson, learners should be able to:
+            </p>
+          </div>
+          <ol class="objectives-list">
+            <li class="objective-item">
+              <span class="objective-num">1</span>
+              <span class="objective-text"
+                >Identify the major concepts and theories related to
+                socio-emotional development.</span
+              >
+            </li>
+            <li class="objective-item">
+              <span class="objective-num">2</span>
+              <span class="objective-text"
+                >Explain the theories of Freud, Erikson, Bandura, Maslow,
+                Alderfer, McClelland, and Herzberg.</span
+              >
+            </li>
+            <li class="objective-item objective-item--indigo">
+              <span class="objective-num objective-num--indigo">3</span>
+              <span class="objective-text"
+                >Relate the concepts and theories to common situations involving
+                children and adolescents.</span
+              >
+            </li>
+            <li class="objective-item objective-item--indigo">
+              <span class="objective-num objective-num--indigo">4</span>
+              <span class="objective-text"
+                >Differentiate the theories based on their explanations of
+                personality, social development, and motivation.</span
+              >
+            </li>
+            <li class="objective-item objective-item--amber">
+              <span class="objective-num objective-num--amber">5</span>
+              <span class="objective-text"
+                >Assess how these theories can help teachers understand and
+                respond to learners' needs.</span
+              >
+            </li>
+            <li class="objective-item objective-item--amber">
+              <span class="objective-num objective-num--amber">6</span>
+              <span class="objective-text"
+                >Develop a simple classroom activity that promotes
+                socio-emotional development and student motivation.</span
+              >
+            </li>
+          </ol>
+          <div class="flex-between">
+            <button type="button" data-go-screen="1" class="btn-secondary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back</span>
+            </button>
+            <button
+              type="button"
+              data-go-screen="3"
+              aria-label="Continue to Page 3 topics"
+              class="clay-button btn-accent"
+            >
+              <span>Explore Topics A, B &amp; C</span>
+              <span class="arrow-circle">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        id="screen-hub"
+        class="booklet-screen panel-reveal screen-stack"
+        hidden
+        aria-labelledby="hub-title"
+      >
+        <div class="clay-card stack-md">
+          <div class="flex-between">
+            <span class="page-badge">Page 3 • Interactive Lesson Boxes</span>
+            <span id="hub-visited-count" class="drawer-sub"
+              >0 of 3 topics explored</span
+            >
+          </div>
+          <div class="stack-sm">
+            <h2 id="hub-title" class="section-title">
+              Choose a Topic Box to Open
+            </h2>
+            <p class="section-lead">
+              Click Box <strong>A</strong>, <strong>B</strong>, or
+              <strong>C</strong> below to reveal definitions, theories, and
+              interactive activities.
+            </p>
+          </div>
+          <div class="grid-3" role="tablist" aria-label="Main learning topics">
+            <button
+              type="button"
+              id="box-btn-A"
+              data-topic-btn="A"
+              aria-expanded="false"
+              aria-controls="topic-panel-A"
+              class="topic-box"
+            >
+              <div class="flex-between">
+                <span class="letter-badge">A</span>
+                <span data-status-for="A" class="status-pill"
+                  >Click to open</span
+                >
+              </div>
+              <h3 class="topic-box-title">SOCIO-EMOTIONAL DEVELOPMENT</h3>
+            </button>
+            <button
+              type="button"
+              id="box-btn-B"
+              data-topic-btn="B"
+              aria-expanded="false"
+              aria-controls="topic-panel-B"
+              class="topic-box topic-box--indigo"
+            >
+              <div class="flex-between">
+                <span class="letter-badge letter-badge--indigo">B</span>
+                <span
+                  data-status-for="B"
+                  class="status-pill status-pill--indigo"
+                  >Click to open</span
+                >
+              </div>
+              <h3 class="topic-box-title">
+                DEVELOPMENT OF SELF AND SOCIAL UNDERSTANDINGS
+              </h3>
+            </button>
+            <button
+              type="button"
+              id="box-btn-C"
+              data-topic-btn="C"
+              aria-expanded="false"
+              aria-controls="topic-panel-C"
+              class="topic-box topic-box--amber"
+            >
+              <div class="flex-between">
+                <span class="letter-badge letter-badge--amber">C</span>
+                <span data-status-for="C" class="status-pill status-pill--amber"
+                  >Click to open</span
+                >
+              </div>
+              <h3 class="topic-box-title">
+                DEVELOPMENT OF MOTIVATION AND SELF-REGULATION
+              </h3>
+            </button>
+          </div>
+        </div>
+        <div id="topic-empty-state" class="clay-card empty-state-card">
+          <p class="empty-state-title">
+            Select Box A, B, or C above to reveal its lesson!
+          </p>
+          <p class="empty-state-sub">
+            Start with <strong>Box A</strong> to build the foundation, then
+            explore <strong>B</strong> and <strong>C</strong>.
+          </p>
+        </div>
+        <article
+          id="topic-panel-A"
+          class="topic-panel clay-card panel-reveal stack-md"
+          hidden
+        >
+          <div class="panel-header">
+            <div class="panel-heading-group">
+              <span class="letter-badge letter-badge--sm">A</span>
+              <h3 class="panel-title">Socio-Emotional Development</h3>
+            </div>
+            <button type="button" data-close-topic class="btn-small">
+              Collapse Box
+            </button>
+          </div>
+          <div class="callout-box stack-sm">
+            <h4>What is Socio-Emotional Development?</h4>
+            <p>
+              Socio-emotional development refers to the changes in how children
+              understand and manage their emotions, develop relationships,
+              interact with others, and form their sense of identity.
+            </p>
+          </div>
+          <div class="stack-sm">
+            <h4>It involves two important aspects:</h4>
+            <div class="grid-2">
+              <div class="sub-card">
+                <div class="panel-heading-group">
+                  <span class="aspect-num">1</span>
+                  <h5>Social Development</h5>
+                </div>
+                <p>
+                  This refers to how children learn to interact with other
+                  people, build friendships, understand social expectations, and
+                  develop relationships.
+                </p>
+                <div class="examples-box">
+                  <p class="mini-label">Examples</p>
+                  <ol class="clean-list">
+                    <li>Learning to share toys with others.</li>
+                    <li>Developing friendships in school.</li>
+                    <li>Understanding cooperation.</li>
+                    <li>Learning to respect other people's feelings.</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="sub-card sub-card--orange">
+                <div class="panel-heading-group">
+                  <span class="aspect-num aspect-num--orange">2</span>
+                  <h5>Emotional Development</h5>
+                </div>
+                <p>
+                  This refers to how children recognize, express, and manage
+                  their emotions as they grow.
+                </p>
+                <div class="examples-box examples-box--orange">
+                  <p class="mini-label mini-label--orange">Examples</p>
+                  <ol class="clean-list">
+                    <li>Expressing happiness, sadness, or anger.</li>
+                    <li>Learning to control frustration.</li>
+                    <li>Developing confidence and self-esteem.</li>
+                    <li>Understanding other people's emotions.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="callout-box callout-box--slate stack-sm">
+            <h4>Why Is It Important?</h4>
+            <p class="section-lead">
+              Socio-emotional development helps children:
+            </p>
+            <ul class="bullet-dots">
+              <li class="bullet-dot-item">
+                <span class="dot-marker"></span
+                ><span>Build healthy relationships.</span>
+              </li>
+              <li class="bullet-dot-item">
+                <span class="dot-marker"></span
+                ><span>Develop confidence and self-awareness.</span>
+              </li>
+              <li class="bullet-dot-item">
+                <span class="dot-marker"></span
+                ><span>Understand and manage their emotions.</span>
+              </li>
+              <li class="bullet-dot-item">
+                <span class="dot-marker"></span
+                ><span>Develop empathy and respect for others.</span>
+              </li>
+              <li class="bullet-dot-item">
+                <span class="dot-marker"></span
+                ><span>Adjust to different social situations.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="quick-check-box">
+            <div class="flex-between">
+              <div class="panel-heading-group">
+                <span class="badge-tag">QUICK CHECK!</span>
+                <span class="drawer-sub">Test what you just learned</span>
+              </div>
+              <button
+                type="button"
+                id="btn-toggle-quick-check"
+                aria-expanded="true"
+                class="btn-small btn-small--orange"
+              >
+                Hide Quick Check
+              </button>
+            </div>
+            <div id="quick-check-body" class="stack-sm">
+              <p class="quiz-question-title">
+                Which of the following is an example of emotional development?
+              </p>
+              <div class="grid-2" id="quick-check-options">
+                <button
+                  type="button"
+                  data-qc-option="A"
+                  class="quiz-option qc-btn"
+                >
+                  <span class="option-letter">A</span>
+                  <span>Learning how to count.</span>
+                </button>
+                <button
+                  type="button"
+                  data-qc-option="B"
+                  class="quiz-option qc-btn"
+                >
+                  <span class="option-letter">B</span>
+                  <span>Recognizing and managing feelings of anger.</span>
+                </button>
+                <button
+                  type="button"
+                  data-qc-option="C"
+                  class="quiz-option qc-btn"
+                >
+                  <span class="option-letter">C</span>
+                  <span>Memorizing a poem.</span>
+                </button>
+                <button
+                  type="button"
+                  data-qc-option="D"
+                  class="quiz-option qc-btn"
+                >
+                  <span class="option-letter">D</span>
+                  <span>Identifying different shapes.</span>
+                </button>
+              </div>
+              <div
+                id="quick-check-feedback"
+                class="feedback-banner hidden"
+                aria-live="polite"
+              ></div>
+              <div>
+                <button
+                  type="button"
+                  id="btn-reset-quick-check"
+                  class="link-reset hidden"
+                >
+                  Try Quick Check again
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex-end">
+            <button
+              type="button"
+              data-jump-topic="B"
+              class="clay-button btn-indigo"
+            >
+              <span>Next: Open Box B</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </article>
+        <article
+          id="topic-panel-B"
+          class="topic-panel clay-card panel-reveal stack-md"
+          hidden
+        >
+          <div class="panel-header panel-header--indigo">
+            <div class="panel-heading-group">
+              <span class="letter-badge letter-badge--sm letter-badge--indigo"
+                >B</span
+              >
+              <h3 class="panel-title panel-title--indigo">
+                Development of Self and Social Understandings
+              </h3>
+            </div>
+            <button type="button" data-close-topic class="btn-small">
+              Collapse Box
+            </button>
+          </div>
+          <p class="callout-box callout-box--indigo">
+            Children develop their personalities and understanding of others
+            through their experiences, relationships, and interactions with the
+            people around them.
+            <strong>Three theories will help explain these processes.</strong>
+          </p>
+          <div class="stack-sm">
+            <p class="mini-label mini-label--indigo">
+              Select a theory box to reveal details:
+            </p>
+            <div class="grid-3">
+              <button
+                type="button"
+                data-b-theory="1"
+                aria-expanded="false"
+                class="theory-card-btn b-theory-btn"
+              >
+                <div class="flex-between">
+                  <span class="theory-num-badge">1</span>
+                  <span class="theory-author">Open</span>
+                </div>
+                <p class="theory-name">Psychoanalytic Theory</p>
+                <p class="theory-author">Sigmund Freud</p>
+              </button>
+              <button
+                type="button"
+                data-b-theory="2"
+                aria-expanded="false"
+                class="theory-card-btn b-theory-btn"
+              >
+                <div class="flex-between">
+                  <span class="theory-num-badge">2</span>
+                  <span class="theory-author">Open</span>
+                </div>
+                <p class="theory-name">Psychosocial Theory</p>
+                <p class="theory-author">Erik Erikson</p>
+              </button>
+              <button
+                type="button"
+                data-b-theory="3"
+                aria-expanded="false"
+                class="theory-card-btn b-theory-btn"
+              >
+                <div class="flex-between">
+                  <span class="theory-num-badge">3</span>
+                  <span class="theory-author">Open</span>
+                </div>
+                <p class="theory-name">Social Learning Theory</p>
+                <p class="theory-author">Albert Bandura</p>
+              </button>
+            </div>
+          </div>
+          <div
+            id="b-theory-panel-1"
+            class="b-theory-panel theory-detail-panel panel-reveal"
+            hidden
+          >
+            <div class="theorist-header">
+              <img
+                src="./assets/images/freud.jpg"
+                alt="Portrait of Sigmund Freud"
+                class="theorist-portrait"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag">Theory 1 of 3</span>
+                <h4>1. Psychoanalytic Theory – Sigmund Freud</h4>
+                <p class="section-lead">
+                  Early childhood experiences influence personality development
+                  and behavior.
+                </p>
+              </div>
+            </div>
+            <div class="stack-sm">
+              <h5>Freud explained personality through three components:</h5>
+              <div class="grid-3">
+                <div class="component-card">
+                  <p class="font-heading"><strong>Id</strong></p>
+                  <p>Seeks immediate satisfaction of desires.</p>
+                </div>
+                <div class="component-card component-card--sky">
+                  <p class="font-heading"><strong>Ego</strong></p>
+                  <p>Balances desires with reality.</p>
+                </div>
+                <div class="component-card component-card--emerald">
+                  <p class="font-heading"><strong>Superego</strong></p>
+                  <p>Represents moral standards and values.</p>
+                </div>
+              </div>
+            </div>
+            <div class="stack-sm">
+              <h5>Five Stages of Psychosexual Development</h5>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>Age</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Oral</strong></td>
+                      <td class="nowrap">0–1 year</td>
+                      <td>
+                        Pleasure is focused on the mouth, such as sucking and
+                        feeding.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Anal</strong></td>
+                      <td class="nowrap">1–3 years</td>
+                      <td>Focuses on bowel and bladder control.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phallic</strong></td>
+                      <td class="nowrap">3–6 years</td>
+                      <td>Children become aware of their bodies.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Latency</strong></td>
+                      <td class="nowrap">6 years to puberty</td>
+                      <td>
+                        Children focus more on learning and social
+                        relationships.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Genital</strong></td>
+                      <td class="nowrap">Puberty onward</td>
+                      <td>
+                        Mature sexual interests and relationships develop.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="example-card">
+                <p class="mini-label mini-label--indigo">Example</p>
+                <p>
+                  A child who receives consistent care and attention during
+                  early childhood may develop a sense of security.
+                </p>
+              </div>
+              <aside class="remember-callout">
+                <p class="remember-title">Remember!</p>
+                <p class="remember-text">
+                  Freud emphasized the influence of childhood experiences on
+                  personality.
+                </p>
+              </aside>
+            </div>
+            <div class="freud-game-box">
+              <div class="flex-between">
+                <div class="stack-sm">
+                  <div>
+                    <span class="badge-tag badge-tag--indigo">Game time!</span>
+                  </div>
+                  <h5>Identify the Personality Component</h5>
+                  <p class="drawer-sub">
+                    Drag each situation card into the matching box—or
+                    <strong>click a card then click a box</strong>!
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="btn-reset-freud-game"
+                  class="btn-small btn-small--indigo"
+                >
+                  Reset Game
+                </button>
+              </div>
+              <div id="freud-pool" class="grid-3">
+                <button
+                  type="button"
+                  draggable="true"
+                  data-freud-card="Ego"
+                  class="drag-chip"
+                >
+                  "Decides to eat after finishing the activity."
+                </button>
+                <button
+                  type="button"
+                  draggable="true"
+                  data-freud-card="Id"
+                  class="drag-chip"
+                >
+                  "Wants to eat a snack immediately."
+                </button>
+                <button
+                  type="button"
+                  draggable="true"
+                  data-freud-card="Superego"
+                  class="drag-chip"
+                >
+                  "Knows that taking someone else's food is wrong."
+                </button>
+              </div>
+              <div class="grid-3">
+                <div
+                  data-freud-zone="Id"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Drop zone for Id"
+                  class="drop-zone"
+                >
+                  <div>
+                    <span class="font-heading"><strong>Id</strong></span>
+                    <p class="drawer-sub">Immediate desires</p>
+                  </div>
+                  <div class="zone-slot">Drop or click here</div>
+                </div>
+                <div
+                  data-freud-zone="Ego"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Drop zone for Ego"
+                  class="drop-zone drop-zone--ego"
+                >
+                  <div>
+                    <span class="font-heading"><strong>Ego</strong></span>
+                    <p class="drawer-sub">Reality balance</p>
+                  </div>
+                  <div class="zone-slot">Drop or click here</div>
+                </div>
+                <div
+                  data-freud-zone="Superego"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Drop zone for Superego"
+                  class="drop-zone drop-zone--superego"
+                >
+                  <div>
+                    <span class="font-heading"><strong>Superego</strong></span>
+                    <p class="drawer-sub">Moral values</p>
+                  </div>
+                  <div class="zone-slot">Drop or click here</div>
+                </div>
+              </div>
+              <div
+                id="freud-game-feedback"
+                class="feedback-banner hidden"
+                aria-live="polite"
+              ></div>
+            </div>
+          </div>
+          <div
+            id="b-theory-panel-2"
+            class="b-theory-panel theory-detail-panel panel-reveal"
+            hidden
+          >
+            <div class="theorist-header">
+              <img
+                src="./assets/images/erikson.png"
+                alt="Portrait of Erik Erikson"
+                class="theorist-portrait"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag">Theory 2 of 3</span>
+                <h4>2. Psychosocial Theory – Erik Erikson</h4>
+                <p class="section-lead">
+                  Personality develops through social experiences and challenges
+                  throughout life. Erikson proposed eight stages of psychosocial
+                  development; each involves a conflict that an individual needs
+                  to work through.
+                </p>
+              </div>
+            </div>
+            <div class="stack-sm">
+              <h5>Eight Stages of Psychosocial Development</h5>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>Developmental Conflict</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Infancy</strong></td>
+                      <td>Trust vs. Mistrust</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Early Childhood</strong></td>
+                      <td>Autonomy vs. Shame and Doubt</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Preschool Age</strong></td>
+                      <td>Initiative vs. Guilt</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. School Age</strong></td>
+                      <td>Industry vs. Inferiority</td>
+                    </tr>
+                    <tr class="row-highlight">
+                      <td>5. Adolescence</td>
+                      <td>Identity vs. Role Confusion</td>
+                    </tr>
+                    <tr>
+                      <td><strong>6. Young Adulthood</strong></td>
+                      <td>Intimacy vs. Isolation</td>
+                    </tr>
+                    <tr>
+                      <td><strong>7. Middle Adulthood</strong></td>
+                      <td>Generativity vs. Stagnation</td>
+                    </tr>
+                    <tr>
+                      <td><strong>8. Late Adulthood</strong></td>
+                      <td>Integrity vs. Despair</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="callout-box callout-box--indigo stack-sm">
+              <p class="mini-label mini-label--indigo">Focus on Adolescence</p>
+              <h5>Identity vs. Role Confusion</h5>
+              <p>
+                During adolescence, individuals explore their interests,
+                beliefs, values, and personal goals to understand who they are.
+              </p>
+              <p>
+                <strong>Example:</strong> A teenager explores different
+                interests, considers future careers, and develops personal
+                beliefs as part of discovering their identity.
+              </p>
+            </div>
+            <aside class="remember-callout">
+              <p class="remember-title">Remember!</p>
+              <p class="remember-text">
+                Erikson emphasized the importance of social relationships and
+                experiences in personality development.
+              </p>
+            </aside>
+          </div>
+          <div
+            id="b-theory-panel-3"
+            class="b-theory-panel theory-detail-panel panel-reveal"
+            hidden
+          >
+            <div class="theorist-header">
+              <img
+                src="./assets/images/bandura.jpg"
+                alt="Portrait of Albert Bandura"
+                class="theorist-portrait"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag">Theory 3 of 3</span>
+                <h4>3. Social Learning Theory – Albert Bandura</h4>
+                <p class="section-lead">
+                  Children learn behaviors by observing and imitating other
+                  people. Bandura explained that learning does not always
+                  require direct experience—children can acquire behaviors
+                  simply by watching others.
+                </p>
+              </div>
+            </div>
+            <div class="stack-sm">
+              <h5>Four Processes of Observational Learning</h5>
+              <div class="grid-4">
+                <div class="component-card component-card--indigo">
+                  <p class="font-heading"><strong>1. Attention</strong></p>
+                  <p>The child notices the behavior.</p>
+                </div>
+                <div class="component-card component-card--indigo">
+                  <p class="font-heading"><strong>2. Retention</strong></p>
+                  <p>The child remembers what was observed.</p>
+                </div>
+                <div class="component-card component-card--indigo">
+                  <p class="font-heading"><strong>3. Reproduction</strong></p>
+                  <p>The child tries to perform the behavior.</p>
+                </div>
+                <div class="component-card component-card--indigo">
+                  <p class="font-heading"><strong>4. Motivation</strong></p>
+                  <p>The child has a reason to repeat the behavior.</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="example-card">
+                <p class="mini-label mini-label--indigo">Example</p>
+                <p>
+                  A student observes their teacher speaking politely to
+                  classmates. The student begins using the same respectful
+                  language when communicating with others.
+                </p>
+              </div>
+              <aside class="remember-callout">
+                <p class="remember-title">Remember!</p>
+                <p class="remember-text">
+                  Children can learn positive and negative behaviors through
+                  observation and imitation.
+                </p>
+              </aside>
+            </div>
+          </div>
+          <div class="quick-check-box">
+            <div class="flex-between">
+              <div class="stack-sm">
+                <div><span class="badge-tag">Activity</span></div>
+                <h4>Whose Theory Is It?</h4>
+                <p class="drawer-sub">
+                  Read each situation and select the theory that explains it.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btn-reset-whose-theory"
+                class="btn-small btn-small--orange"
+              >
+                Reset Activity
+              </button>
+            </div>
+            <div id="whose-theory-list" class="stack-sm"></div>
+          </div>
+          <div class="flex-between">
+            <button type="button" data-jump-topic="A" class="btn-secondary">
+              ← Box A
+            </button>
+            <button
+              type="button"
+              data-jump-topic="C"
+              class="clay-button btn-amber"
+            >
+              <span>Next: Open Box C</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </article>
+        <article
+          id="topic-panel-C"
+          class="topic-panel clay-card panel-reveal stack-md"
+          hidden
+        >
+          <div class="panel-header panel-header--amber">
+            <div class="panel-heading-group">
+              <span class="letter-badge letter-badge--sm letter-badge--amber"
+                >C</span
+              >
+              <h3 class="panel-title panel-title--amber">
+                Development of Motivation and Self-Regulation
+              </h3>
+            </div>
+            <button type="button" data-close-topic class="btn-small">
+              Collapse Box
+            </button>
+          </div>
+          <div class="grid-2">
+            <div class="callout-box callout-box--amber stack-sm">
+              <h4>What Is Motivation?</h4>
+              <p>
+                Motivation refers to the internal needs, desires, and reasons
+                that encourage individuals to take action and achieve their
+                goals.
+              </p>
+              <p>
+                For children and adolescents, motivation influences how they
+                learn, participate in activities, overcome challenges, and
+                develop their abilities.
+              </p>
+            </div>
+            <div class="callout-box stack-sm">
+              <h4>What Is Self-Regulation?</h4>
+              <p>
+                Self-regulation is the ability to manage one's emotions,
+                thoughts, and behaviors to achieve a particular goal.
+              </p>
+              <div class="examples-box examples-box--white">
+                <p class="mini-label">Examples</p>
+                <ul class="clean-list">
+                  <li>Controlling emotions when frustrated.</li>
+                  <li>Finishing assignments before playing.</li>
+                  <li>Managing time when studying.</li>
+                  <li>Staying focused despite distractions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div>
+              <h4>CONTENT THEORIES OF MOTIVATION</h4>
+              <p class="section-lead">
+                Content theories explain what motivates people by identifying
+                their different needs. Select one of the four theories below:
+              </p>
+            </div>
+            <div class="grid-4">
+              <button
+                type="button"
+                data-c-theory="1"
+                aria-expanded="false"
+                class="theory-card-btn theory-card-btn--amber c-theory-btn"
+              >
+                <span class="theory-num-badge theory-num-badge--amber">1</span>
+                <p class="theory-name theory-name--amber">Hierarchy of Needs</p>
+                <p class="theory-author">Abraham Maslow</p>
+              </button>
+              <button
+                type="button"
+                data-c-theory="2"
+                aria-expanded="false"
+                class="theory-card-btn theory-card-btn--amber c-theory-btn"
+              >
+                <span class="theory-num-badge theory-num-badge--amber">2</span>
+                <p class="theory-name theory-name--amber">ERG Theory</p>
+                <p class="theory-author">Clayton Alderfer</p>
+              </button>
+              <button
+                type="button"
+                data-c-theory="3"
+                aria-expanded="false"
+                class="theory-card-btn theory-card-btn--amber c-theory-btn"
+              >
+                <span class="theory-num-badge theory-num-badge--amber">3</span>
+                <p class="theory-name theory-name--amber">Theory of Needs</p>
+                <p class="theory-author">David McClelland</p>
+              </button>
+              <button
+                type="button"
+                data-c-theory="4"
+                aria-expanded="false"
+                class="theory-card-btn theory-card-btn--amber c-theory-btn"
+              >
+                <span class="theory-num-badge theory-num-badge--amber">4</span>
+                <p class="theory-name theory-name--amber">Two-Factor Theory</p>
+                <p class="theory-author">Frederick Herzberg</p>
+              </button>
+            </div>
+          </div>
+          <div
+            id="c-theory-panel-1"
+            class="c-theory-panel theory-detail-panel theory-detail-panel--amber panel-reveal"
+            hidden
+          >
+            <div class="theorist-header theorist-header--amber">
+              <img
+                src="./assets/images/maslow.jpg"
+                alt="Portrait of Abraham Maslow"
+                class="theorist-portrait theorist-portrait--amber"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag theory-tag--amber">Theory 1 of 4</span>
+                <h4>1. Maslow's Hierarchy of Needs – Abraham Maslow</h4>
+                <p class="section-lead">
+                  People are motivated by different levels of needs, beginning
+                  with basic needs and progressing toward personal growth.
+                </p>
+              </div>
+            </div>
+            <div class="diagram-layout">
+              <div>
+                <p class="mini-label mini-label--amber">
+                  Interactive Pyramid — Click any level to inspect it
+                </p>
+                <svg
+                  viewBox="0 0 540 330"
+                  class="svg-diagram"
+                  role="img"
+                  aria-label="Maslow's Hierarchy of Needs interactive pyramid"
+                >
+                  <polygon
+                    points="200,16 146,82 254,82"
+                    fill="#F59E0B"
+                    class="svg-node maslow-tier is-active"
+                    data-maslow-level="5"
+                    tabindex="0"
+                  />
+                  <text
+                    x="200"
+                    y="55"
+                    text-anchor="middle"
+                    fill="#1E293B"
+                    font-size="10.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Self-
+                  </text>
+                  <text
+                    x="200"
+                    y="70"
+                    text-anchor="middle"
+                    fill="#1E293B"
+                    font-size="10.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Actualization
+                  </text>
+                  <polygon
+                    points="143,86 108,140 292,140 257,86"
+                    fill="#38BDF8"
+                    class="svg-node maslow-tier"
+                    data-maslow-level="4"
+                    tabindex="0"
+                  />
+                  <text
+                    x="200"
+                    y="118"
+                    text-anchor="middle"
+                    fill="#0F172A"
+                    font-size="12"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Esteem Needs
+                  </text>
+                  <polygon
+                    points="105,144 72,198 328,198 295,144"
+                    fill="#FDE047"
+                    class="svg-node maslow-tier"
+                    data-maslow-level="3"
+                    tabindex="0"
+                  />
+                  <text
+                    x="200"
+                    y="176"
+                    text-anchor="middle"
+                    fill="#0F172A"
+                    font-size="12"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Love &amp; Belongingness
+                  </text>
+                  <polygon
+                    points="69,202 36,256 364,256 331,202"
+                    fill="#6EE7B7"
+                    class="svg-node maslow-tier"
+                    data-maslow-level="2"
+                    tabindex="0"
+                  />
+                  <text
+                    x="200"
+                    y="234"
+                    text-anchor="middle"
+                    fill="#064E3B"
+                    font-size="12.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Safety Needs
+                  </text>
+                  <polygon
+                    points="33,260 4,312 396,312 367,260"
+                    fill="#C4B5FD"
+                    class="svg-node maslow-tier"
+                    data-maslow-level="1"
+                    tabindex="0"
+                  />
+                  <text
+                    x="200"
+                    y="291"
+                    text-anchor="middle"
+                    fill="#1E1B4B"
+                    font-size="12.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Physiological Needs
+                  </text>
+                  <path
+                    d="M262,22 L272,22 L272,80 L262,80"
+                    fill="none"
+                    class="svg-stroke-muted"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="281"
+                    y="48"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Self-fulfillment
+                  </text>
+                  <text
+                    x="281"
+                    y="62"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    needs
+                  </text>
+                  <path
+                    d="M336,88 L346,88 L346,196 L336,196"
+                    fill="none"
+                    class="svg-stroke-muted"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="355"
+                    y="138"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Psychological
+                  </text>
+                  <text
+                    x="355"
+                    y="152"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    needs
+                  </text>
+                  <path
+                    d="M404,204 L414,204 L414,310 L404,310"
+                    fill="none"
+                    class="svg-stroke-muted"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="423"
+                    y="254"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Basic
+                  </text>
+                  <text
+                    x="423"
+                    y="268"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    needs
+                  </text>
+                </svg>
+              </div>
+              <div id="maslow-detail-card" class="diagram-detail-card">
+                <span class="theory-tag theory-tag--amber"
+                  >Level 5 • Self-Fulfillment</span
+                >
+                <h5 id="maslow-detail-title">Self-Actualization</h5>
+                <p id="maslow-detail-desc">
+                  Desire to reach one's full potential.
+                </p>
+                <p id="maslow-detail-ex" class="intro-cta-line">
+                  Example: Working toward personal goals.
+                </p>
+              </div>
+            </div>
+            <div class="table-wrap table-wrap--amber">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th>Description</th>
+                    <th>Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Physiological</strong></td>
+                    <td>Basic needs for survival.</td>
+                    <td>Having enough food and sleep.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Safety</strong></td>
+                    <td>Need for protection and security.</td>
+                    <td>Feeling safe at home and school.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Love and Belongingness</strong></td>
+                    <td>Need for relationships and acceptance.</td>
+                    <td>Having friends and supportive family.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Esteem</strong></td>
+                    <td>Need for confidence and recognition.</td>
+                    <td>Receiving appreciation for an achievement.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Self-Actualization</strong></td>
+                    <td>Desire to reach one’s full potential.</td>
+                    <td>Working toward personal goals.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="application-card">
+              <p class="mini-label">Classroom Application</p>
+              <p>
+                A student who is hungry or feels unsafe may find it difficult to
+                concentrate on lessons. Meeting basic needs can help create
+                better conditions for learning.
+              </p>
+            </div>
+          </div>
+          <div
+            id="c-theory-panel-2"
+            class="c-theory-panel theory-detail-panel theory-detail-panel--amber panel-reveal"
+            hidden
+          >
+            <div class="theorist-header theorist-header--amber">
+              <img
+                src="./assets/images/clayton-alderfer.avif"
+                alt="Portrait of Clayton Alderfer"
+                class="theorist-portrait theorist-portrait--amber"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag theory-tag--amber">Theory 2 of 4</span>
+                <h4>2. ERG Theory – Clayton Alderfer</h4>
+                <p class="section-lead">
+                  Human motivation is influenced by three categories of needs:
+                  <strong>Existence</strong>, <strong>Relatedness</strong>, and
+                  <strong>Growth</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="diagram-layout">
+              <div>
+                <p class="mini-label mini-label--amber">
+                  Interactive ERG Diagram — Click Existence, Relatedness, or
+                  Growth
+                </p>
+                <svg
+                  viewBox="0 0 500 265"
+                  class="svg-diagram"
+                  role="img"
+                  aria-label="Alderfer ERG Theory interactive diagram"
+                >
+                  <defs>
+                    <marker
+                      id="arrow-solid"
+                      markerWidth="8"
+                      markerHeight="8"
+                      refX="6"
+                      refY="4"
+                      orient="auto"
+                    >
+                      <path d="M0,0 L8,4 L0,8 z" class="svg-arrow-head" />
+                    </marker>
+                    <marker
+                      id="arrow-dashed"
+                      markerWidth="8"
+                      markerHeight="8"
+                      refX="6"
+                      refY="4"
+                      orient="auto"
+                    >
+                      <path
+                        d="M0,0 L8,4 L0,8 z"
+                        class="svg-arrow-head-orange"
+                      />
+                    </marker>
+                  </defs>
+                  <path
+                    d="M135,105 L135,70 L184,70"
+                    fill="none"
+                    class="svg-stroke-ink"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <path
+                    d="M312,70 L365,70 L365,100"
+                    fill="none"
+                    class="svg-stroke-ink"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <path
+                    d="M385,105 L385,52 L316,52"
+                    fill="none"
+                    class="svg-stroke-orange"
+                    stroke-width="2"
+                    stroke-dasharray="5,4"
+                    marker-end="url(#arrow-dashed)"
+                  />
+                  <path
+                    d="M188,52 L115,52 L115,100"
+                    fill="none"
+                    class="svg-stroke-orange"
+                    stroke-width="2"
+                    stroke-dasharray="5,4"
+                    marker-end="url(#arrow-dashed)"
+                  />
+                  <rect
+                    x="35"
+                    y="108"
+                    width="130"
+                    height="58"
+                    rx="12"
+                    fill="#99F6E4"
+                    stroke="#0D9488"
+                    stroke-width="2"
+                    class="svg-node erg-node is-active"
+                    data-erg-key="E"
+                    tabindex="0"
+                  />
+                  <text
+                    x="100"
+                    y="133"
+                    text-anchor="middle"
+                    fill="#134E4A"
+                    font-size="13.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Existence
+                  </text>
+                  <text
+                    x="100"
+                    y="150"
+                    text-anchor="middle"
+                    fill="#134E4A"
+                    font-size="11.5"
+                    font-weight="700"
+                    pointer-events="none"
+                  >
+                    needs
+                  </text>
+                  <rect
+                    x="185"
+                    y="30"
+                    width="130"
+                    height="58"
+                    rx="12"
+                    fill="#C7D2FE"
+                    stroke="#4F46E5"
+                    stroke-width="2"
+                    class="svg-node erg-node"
+                    data-erg-key="R"
+                    tabindex="0"
+                  />
+                  <text
+                    x="250"
+                    y="55"
+                    text-anchor="middle"
+                    fill="#1E1B4B"
+                    font-size="13.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Relatedness
+                  </text>
+                  <text
+                    x="250"
+                    y="72"
+                    text-anchor="middle"
+                    fill="#1E1B4B"
+                    font-size="11.5"
+                    font-weight="700"
+                    pointer-events="none"
+                  >
+                    needs
+                  </text>
+                  <rect
+                    x="335"
+                    y="108"
+                    width="130"
+                    height="58"
+                    rx="12"
+                    fill="#FDE68A"
+                    stroke="#D97706"
+                    stroke-width="2"
+                    class="svg-node erg-node"
+                    data-erg-key="G"
+                    tabindex="0"
+                  />
+                  <text
+                    x="400"
+                    y="133"
+                    text-anchor="middle"
+                    fill="#78350F"
+                    font-size="13.5"
+                    font-weight="800"
+                    pointer-events="none"
+                  >
+                    Growth
+                  </text>
+                  <text
+                    x="400"
+                    y="150"
+                    text-anchor="middle"
+                    fill="#78350F"
+                    font-size="11.5"
+                    font-weight="700"
+                    pointer-events="none"
+                  >
+                    needs
+                  </text>
+                  <path
+                    d="M235,90 C235,115 265,115 265,94"
+                    fill="none"
+                    class="svg-stroke-teal"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <path
+                    d="M385,168 C385,193 415,193 415,172"
+                    fill="none"
+                    class="svg-stroke-teal"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <line
+                    x1="125"
+                    y1="215"
+                    x2="175"
+                    y2="215"
+                    class="svg-stroke-ink"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <text
+                    x="185"
+                    y="219"
+                    class="svg-text-muted"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Satisfaction / Progression
+                  </text>
+                  <line
+                    x1="125"
+                    y1="235"
+                    x2="175"
+                    y2="235"
+                    class="svg-stroke-orange"
+                    stroke-width="2"
+                    stroke-dasharray="5,4"
+                    marker-end="url(#arrow-dashed)"
+                  />
+                  <text
+                    x="185"
+                    y="239"
+                    class="svg-text-orange"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Frustration / Regression
+                  </text>
+                  <path
+                    d="M135,248 C135,259 162,259 162,248"
+                    fill="none"
+                    class="svg-stroke-teal"
+                    stroke-width="2.2"
+                    marker-end="url(#arrow-solid)"
+                  />
+                  <text
+                    x="185"
+                    y="257"
+                    class="svg-text-teal"
+                    font-size="11"
+                    font-weight="700"
+                  >
+                    Satisfaction / Strengthening
+                  </text>
+                </svg>
+              </div>
+              <div id="erg-detail-card" class="diagram-detail-card">
+                <span class="theory-tag">E • Existence</span>
+                <h5 id="erg-detail-title">Existence Needs</h5>
+                <p id="erg-detail-desc">Basic physical and material needs.</p>
+                <p id="erg-detail-ex" class="intro-cta-line">
+                  Example: Food, rest, and safety.
+                </p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="component-card component-card--teal">
+                <p class="font-heading"><strong>Existence</strong></p>
+                <p>Basic physical and material needs.</p>
+                <p class="need-example-pill need-example-pill--teal">
+                  Example: Food, rest, and safety.
+                </p>
+              </div>
+              <div class="component-card component-card--indigo">
+                <p class="font-heading"><strong>Relatedness</strong></p>
+                <p>Relationships and connections with others.</p>
+                <p class="need-example-pill need-example-pill--indigo">
+                  Example: Friendship and family support.
+                </p>
+              </div>
+              <div class="component-card component-card--amber">
+                <p class="font-heading"><strong>Growth</strong></p>
+                <p>Personal development and achievement.</p>
+                <p class="need-example-pill">Example: Learning new skills.</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="application-card">
+                <p class="mini-label">Application</p>
+                <p>
+                  A student may feel motivated when their basic needs are met,
+                  they receive support from classmates, and they have
+                  opportunities to improve their skills.
+                </p>
+              </div>
+              <aside class="remember-callout">
+                <p class="remember-title">Remember!</p>
+                <p class="remember-text">
+                  Different needs can operate at the same time.
+                </p>
+              </aside>
+            </div>
+          </div>
+          <div
+            id="c-theory-panel-3"
+            class="c-theory-panel theory-detail-panel theory-detail-panel--amber panel-reveal"
+            hidden
+          >
+            <div class="theorist-header theorist-header--amber">
+              <img
+                src="./assets/images/mcclelland.jpg"
+                alt="Portrait of David McClelland"
+                class="theorist-portrait theorist-portrait--amber"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag theory-tag--amber">Theory 3 of 4</span>
+                <h4>3. Theory of Needs – David McClelland</h4>
+                <p class="section-lead">
+                  People are motivated by three learned needs developed through
+                  life experiences.
+                </p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="component-card component-card--amber">
+                <h5>1. Need for Achievement (nAch)</h5>
+                <p>
+                  The desire to succeed, accomplish goals, and perform well.
+                </p>
+                <p class="need-example-pill">
+                  Example: A student studies hard to achieve a high grade.
+                </p>
+              </div>
+              <div class="component-card component-card--teal">
+                <h5>2. Need for Affiliation (nAff)</h5>
+                <p>
+                  The desire to build friendships and maintain positive
+                  relationships.
+                </p>
+                <p class="need-example-pill need-example-pill--teal">
+                  Example: A student enjoys participating in group activities
+                  and making friends.
+                </p>
+              </div>
+              <div class="component-card component-card--indigo">
+                <h5>3. Need for Power (nPow)</h5>
+                <p>The desire to influence, guide, or lead others.</p>
+                <p class="need-example-pill need-example-pill--indigo">
+                  Example: A student volunteers to become the leader of a group
+                  project.
+                </p>
+              </div>
+            </div>
+            <aside class="remember-callout">
+              <p class="remember-title">Remember!</p>
+              <p class="remember-text">
+                Individuals may have all three needs, but one may be stronger
+                than the others.
+              </p>
+            </aside>
+          </div>
+          <div
+            id="c-theory-panel-4"
+            class="c-theory-panel theory-detail-panel theory-detail-panel--amber panel-reveal"
+            hidden
+          >
+            <div class="theorist-header theorist-header--amber">
+              <img
+                src="./assets/images/frederick-herzberg.avif"
+                alt="Portrait of Frederick Herzberg"
+                class="theorist-portrait theorist-portrait--amber"
+              />
+              <div class="stack-sm">
+                <span class="theory-tag theory-tag--amber">Theory 4 of 4</span>
+                <h4>4. Two-Factor Theory – Frederick Herzberg</h4>
+                <p class="section-lead">
+                  Distinguishes between conditions that prevent dissatisfaction
+                  and factors that truly inspire achievement.
+                </p>
+              </div>
+            </div>
+            <div class="table-wrap table-wrap--amber">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Factors</th>
+                    <th>Description</th>
+                    <th>Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Hygiene Factors</strong></td>
+                    <td>Conditions that help prevent dissatisfaction.</td>
+                    <td>
+                      Comfortable classrooms, fair rules, and a safe learning
+                      environment.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Motivators</strong></td>
+                    <td>
+                      Factors that encourage satisfaction and achievement.
+                    </td>
+                    <td>
+                      Recognition, personal growth, and accomplishing goals.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="application-card">
+                <p class="mini-label">Application</p>
+                <p>
+                  Students may become dissatisfied when classroom conditions are
+                  poor. However, providing opportunities for achievement,
+                  recognition, and personal growth can encourage them to
+                  participate and improve.
+                </p>
+              </div>
+              <aside class="remember-callout">
+                <p class="remember-title">Remember!</p>
+                <p class="remember-text">
+                  Hygiene factors prevent dissatisfaction, while motivators
+                  encourage satisfaction.
+                </p>
+              </aside>
+            </div>
+          </div>
+          <div class="flex-between">
+            <button type="button" data-jump-topic="B" class="btn-secondary">
+              ← Box B
+            </button>
+            <button
+              type="button"
+              data-go-screen="4"
+              class="clay-button btn-accent"
+            >
+              <span>Proceed to Quiz</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </article>
+        <div class="flex-between">
+          <button type="button" data-go-screen="2" class="btn-secondary">
+            ← Learning Objectives
+          </button>
+          <button
+            type="button"
+            data-go-screen="4"
+            class="clay-button btn-primary"
+          >
+            <span>Let's Test Your Knowledge! →</span>
+          </button>
+        </div>
+      </section>
+      <section
+        id="screen-quiz"
+        class="booklet-screen panel-reveal screen-stack"
+        hidden
+        aria-labelledby="quiz-title"
+      >
+        <div class="clay-card stack-lg">
+          <div class="panel-header">
+            <div class="stack-sm">
+              <div>
+                <span class="page-badge page-badge--orange"
+                  >Page 4 • Knowledge Check</span
+                >
+              </div>
+              <h2 id="quiz-title" class="section-title">
+                LET'S TEST YOUR KNOWLEDGE!
+              </h2>
+              <p class="section-lead">
+                Choose the correct answer for each of the 8 questions below.
+              </p>
+            </div>
+            <div class="action-group">
+              <span id="quiz-score-badge" class="quiz-score-badge"
+                >Score: 0 / 8</span
+              >
+              <button
+                type="button"
+                id="btn-toggle-answer-key"
+                aria-expanded="false"
+                class="btn-small"
+              >
+                Show Answer Key
+              </button>
+              <button
+                type="button"
+                id="btn-reset-quiz"
+                class="btn-small btn-small--orange"
+              >
+                Reset Quiz
+              </button>
+            </div>
+          </div>
+          <div id="quiz-answer-key-box" class="answer-key-box hidden">
+            <p class="font-heading">Answer Key (PDF Reference):</p>
+            <p>
+              1–B &nbsp;•&nbsp; 2–C &nbsp;•&nbsp; 3–A &nbsp;•&nbsp; 4–B
+              &nbsp;•&nbsp; 5–C &nbsp;•&nbsp; 6–D &nbsp;•&nbsp; 7–C
+              &nbsp;•&nbsp; 8–B
+            </p>
+          </div>
+          <div id="quiz-questions-container" class="stack-md"></div>
+          <div class="flex-between">
+            <button type="button" data-go-screen="3" class="btn-secondary">
+              ← Back to Topics
+            </button>
+            <button
+              type="button"
+              data-go-screen="5"
+              class="clay-button btn-accent"
+            >
+              <span>Higher-Order Activity &amp; Reflection →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        id="screen-reflection"
+        class="booklet-screen panel-reveal screen-stack"
+        hidden
+        aria-labelledby="hot-title"
+      >
+        <div class="clay-card stack-lg">
+          <div class="panel-header">
+            <div class="stack-sm">
+              <div>
+                <span class="page-badge page-badge--indigo"
+                  >Page 5 • Evaluate, Create &amp; Reflect</span
+                >
+              </div>
+              <h2 id="hot-title" class="section-title">
+                HIGHER-ORDER THINKING ACTIVITY
+              </h2>
+              <p class="font-heading">Evaluate and Create</p>
+            </div>
+            <span id="autosave-status" class="autosave-pill"
+              >Saved in browser</span
+            >
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="student-name" class="field-label"
+                >Student Name (optional, for printed worksheet)</label
+              >
+              <input
+                id="student-name"
+                type="text"
+                placeholder="e.g., Maria Santos"
+                class="text-input"
+              />
+            </div>
+            <div>
+              <label for="student-section" class="field-label"
+                >Course / Section (optional)</label
+              >
+              <input
+                id="student-section"
+                type="text"
+                placeholder="e.g., Child & Adolescent Development"
+                class="text-input"
+              />
+            </div>
+          </div>
+          <div class="callout-box callout-box--indigo">
+            <p class="mini-label mini-label--indigo">Classroom Scenario</p>
+            <p>
+              <strong
+                >Imagine that you are a teacher handling a class where some
+                students lack confidence, motivation, and participation.</strong
+              >
+            </p>
+          </div>
+          <div class="stack-md">
+            <div>
+              <label for="hot-q1" class="prompt-label">
+                1. Which of the theories discussed can help you understand their
+                situation? Explain your answer.
+              </label>
+              <textarea
+                id="hot-q1"
+                rows="4"
+                placeholder="Write your explanation here..."
+                class="text-area"
+              ></textarea>
+            </div>
+            <div>
+              <label for="hot-q2" class="prompt-label">
+                2. Create a simple classroom activity that can encourage
+                students to participate and develop confidence.
+              </label>
+              <textarea
+                id="hot-q2"
+                rows="4"
+                placeholder="Describe your classroom activity here..."
+                class="text-area"
+              ></textarea>
+            </div>
+          </div>
+          <div class="callout-box stack-sm">
+            <div class="flex-between">
+              <div>
+                <span class="badge-tag badge-tag--teal">REFLECTION</span>
+                <h3>Think About It!</h3>
+              </div>
+              <span id="reflection-sentence-count" class="sentence-badge"
+                >0 sentences (Goal: 3–5)</span
+              >
+            </div>
+            <label for="reflection-answer" class="prompt-label">
+              In 3–5 sentences, why is it important for teachers to understand
+              the social and emotional development of their students?
+            </label>
+            <textarea
+              id="reflection-answer"
+              rows="5"
+              placeholder="Write your 3–5 sentence reflection here..."
+              class="text-area text-area--teal"
+            ></textarea>
+          </div>
+          <div class="worksheet-actions">
+            <button type="button" id="btn-clear-worksheet" class="btn-danger">
+              Clear Saved Answers
+            </button>
+            <div class="action-group">
+              <button type="button" data-go-screen="4" class="btn-secondary">
+                ← Back to Quiz
+              </button>
+              <button
+                type="button"
+                id="btn-print-worksheet"
+                class="clay-button btn-accent"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path
+                    d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                  />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>Print / Save My Worksheet (PDF)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="clay-card stack-md">
+          <h3>References</h3>
+          <ul class="references-list">
+            <li>
+              American Psychological Association. (2002).
+              <em>Developing Adolescents: A Reference for Professionals.</em>
+              <a
+                href="https://www.apa.org/pubs/info/brochures/develop"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                https://www.apa.org/pubs/info/brochures/develop
+              </a>
+            </li>
+            <li>
+              OpenStax.
+              <em>Psychology 2e: Freud and the Psychodynamic Perspective.</em>
+              <a
+                href="https://openstax.org/books/psychology-2e/pages/11-2-freud-and-the-psychodynamic-perspective"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                https://openstax.org/books/psychology-2e/pages/11-2-freud-and-the-psychodynamic-perspective
+              </a>
+            </li>
+            <li>
+              OpenStax.
+              <em
+                >Lifespan Development: Theories of Adolescent Socioemotional
+                Development.</em
+              >
+              <a
+                href="https://openstax.org/books/lifespan-development/pages/10-1-theories-of-adolescent-socioemotional-development"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                https://openstax.org/books/lifespan-development/pages/10-1-theories-of-adolescent-socioemotional-development
+              </a>
+            </li>
+            <li>
+              OpenStax.
+              <em>Principles of Management: Content Theories of Motivation.</em>
+              <a
+                href="https://openstax.org/books/principles-management/pages/14-2-content-theories-of-motivation"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                https://openstax.org/books/principles-management/pages/14-2-content-theories-of-motivation
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <section id="print-worksheet" aria-hidden="true">
+      <h1 style="font-size: 22px; font-weight: 800; margin-bottom: 4px">
+        EduCADtional Materials — Completed Student Worksheet
+      </h1>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 14px">
+        Social and Emotional Development Learning Module
+      </p>
+      <div class="print-box">
+        <p><strong>Student Name:</strong> <span id="print-name">—</span></p>
+        <p>
+          <strong>Course / Section:</strong> <span id="print-section">—</span>
+        </p>
+        <p>
+          <strong>Knowledge Check Quiz Score:</strong>
+          <span id="print-quiz-score">0 / 8</span>
+        </p>
+        <p><strong>Date Printed:</strong> <span id="print-date"></span></p>
+      </div>
+      <div class="print-box">
+        <p style="font-weight: 800; margin-bottom: 6px">
+          Higher-Order Thinking Activity: Evaluate and Create
+        </p>
+        <p style="font-size: 13px; margin-bottom: 4px">
+          <em
+            >1. Which of the theories discussed can help you understand their
+            situation? Explain your answer.</em
+          >
+        </p>
+        <p id="print-hot-q1" style="white-space: pre-wrap; margin-bottom: 10px">
+          —
+        </p>
+        <p style="font-size: 13px; margin-bottom: 4px">
+          <em
+            >2. Create a simple classroom activity that can encourage students
+            to participate and develop confidence.</em
+          >
+        </p>
+        <p id="print-hot-q2" style="white-space: pre-wrap">—</p>
+      </div>
+      <div class="print-box">
+        <p style="font-weight: 800; margin-bottom: 6px">
+          Reflection: Think About It!
+        </p>
+        <p style="font-size: 13px; margin-bottom: 4px">
+          <em
+            >In 3–5 sentences, why is it important for teachers to understand
+            the social and emotional development of their students?</em
+          >
+        </p>
+        <p id="print-reflection" style="white-space: pre-wrap">—</p>
+      </div>
+    </section>
+    <script src="./app.js"></script>
+  </body>
+</html>
