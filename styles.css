@@ -602,7 +602,6 @@ h5,
   gap: 0.625rem;
   max-width: 100%;
   border-radius: 1rem;
-  font-family: var(--font-heading);
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -941,6 +940,7 @@ h5,
   flex-direction: column;
   gap: 0.75rem;
   font-size: 1rem;
+  text-align: justify;
   color: var(--text-body);
 }
 .intro-cta-line {
@@ -1173,6 +1173,7 @@ h5,
   border: 2px solid var(--teal-200);
   background-color: var(--tint-teal);
   color: var(--text-body);
+  text-align: justify;
 }
 .callout-box--indigo {
   border-color: var(--indigo-100);
@@ -1832,6 +1833,9 @@ h5,
 }
 .svg-stroke-teal {
   stroke: var(--svg-teal);
+}
+.svg-arrow-head-teal {
+  fill: var(--svg-teal);
 }
 .svg-text-teal {
   fill: var(--svg-teal);
