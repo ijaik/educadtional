@@ -1172,7 +1172,6 @@ h5,
   border: 2px solid var(--teal-200);
   background-color: var(--tint-teal);
   color: var(--text-body);
-  text-align: justify;
 }
 .callout-box--indigo {
   border-color: var(--indigo-100);
